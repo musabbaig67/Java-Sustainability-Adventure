@@ -1,0 +1,130 @@
+NODE start
+TEXT Friday, 4:15 p.m. Your film club is screening a student documentary on the campus lawn tonight. Forty people signed up. Then the director shared your flyer and the count hit 120. Your co-host Maya texts: "Please tell me you have a plan for snacks."
+CHOICE Take the cargo bike to the bakery | impact=2 | next=bakery
+CHOICE Take the bus to the farmers market | impact=1 | next=market
+CHOICE Drive to the warehouse store | impact=-1 | next=store
+ENDNODE
+
+NODE bakery
+TEXT The baker has six trays of unsold pretzels. The bike fits three. As you count the trays, you spot two teammates locking up their bikes across the street.
+CHOICE Ask them to carry the other trays | impact=3 | next=crew
+CHOICE Take three trays and serve half portions | impact=1 | next=short
+ENDNODE
+
+NODE market
+TEXT A vendor offers you a crate of bruised apples for free. The last direct bus leaves in five minutes. You can carry the crate alone, but the popcorn stand is still packing your order.
+CHOICE Take the apples and catch the bus | impact=2 | next=short
+CHOICE Wait for popcorn and share the vendor's ride to campus | impact=2 | next=crew
+ENDNODE
+
+NODE store
+TEXT The popcorn aisle is almost empty. A worker points out a dented display box of sealed popcorn bags and a giant sack of kernels. The club's old popper is somewhere in storage.
+CHOICE Buy kernels and recruit help to find the popper | impact=2 | next=crew
+CHOICE Buy the display box at a discount | impact=0 | next=short
+CHOICE Buy 150 individual snack packs at a second store | impact=-2 | next=extra
+ENDNODE
+
+NODE crew
+TEXT Back on campus, your helpers set up the food table. Maya opens the supply closet. Inside are a stack of washable bowls and a cardboard sign that reads "DISHWASHER BROKEN."
+CHOICE Organize a handwashing shift with the crew | impact=3 | next=water
+CHOICE Fold paper serving cones from clean food wrap | impact=1 | next=water
+ENDNODE
+
+NODE short
+TEXT You have enough food for about sixty guests. The dining hall manager calls. A canceled banquet left her with two trays of sandwiches, but she needs someone to pick them up now.
+CHOICE Borrow a cart and rescue the sandwiches | impact=3 | next=water
+CHOICE Order individually boxed meals for late arrivals | impact=-2 | next=delivery
+ENDNODE
+
+NODE extra
+TEXT Only 85 guests have checked in online. The unopened snack boxes are taking up half the table. The campus pantry closes in ten minutes.
+CHOICE Bring a sealed case to the pantry | impact=2 | next=water
+CHOICE Open every box to fill the tables | impact=-1 | next=water
+ENDNODE
+
+NODE delivery
+TEXT The courier calls from the wrong side of campus. The gate is closed and the road around the stadium is backed up.
+CHOICE Walk over with a rolling cart | impact=1 | next=water
+CHOICE Ask the courier to drive around | impact=-1 | next=water
+ENDNODE
+
+NODE water
+TEXT At 6:20 the first guests arrive. The fountain by the lawn is covered with a maintenance sign. A guest asks where to fill her bottle.
+CHOICE Set up refill jugs from the student center | impact=2 | next=power
+CHOICE Mark the working fountain on the event map | impact=1 | next=power
+CHOICE Send a volunteer for cases of bottled water | impact=-2 | next=power
+ENDNODE
+
+NODE power
+TEXT The projector flickers during the sound check. The equipment manager says the battery can run the film or the decorative lights, but not both. The auditorium has a built-in projector.
+CHOICE Turn off the lights and stay on the lawn | impact=2 | next=lawn
+CHOICE Move the screening into the auditorium | impact=1 | next=hall
+CHOICE Rent a gas generator for the outdoor setup | impact=-3 | next=noise
+ENDNODE
+
+NODE noise
+TEXT The generator hum drowns out the opening interview. The director leans over and whispers, "That's my grandma talking. Can we start again?"
+CHOICE Shut it down and use the battery for the film | impact=2 | next=lawn
+CHOICE Move indoors and return the rental | impact=1 | next=hall
+ENDNODE
+
+NODE lawn
+TEXT Halfway through the film, a gust lifts a corner of the screen. Paper napkins tumble toward the creek. The director pauses the movie while the crew secures the frame.
+CHOICE Gather the loose litter before restarting | impact=2 | next=creek
+CHOICE Move everyone inside and leave cleanup for later | impact=-1 | next=hall
+ENDNODE
+
+NODE creek
+TEXT At the creek you find a faded film club banner tangled in the grass. It's from last year's screening. Maya holds it up and laughs. "We paid for a new one because nobody knew where this went."
+CHOICE Save the banner for repairs | impact=2 | next=repair
+CHOICE Throw it away with the litter | impact=-1 | next=cleanup
+ENDNODE
+
+NODE hall
+TEXT The auditorium fills up. When the credits roll, the director offers to stay for questions. The building closes in twenty minutes and the outdoor equipment is still on the lawn.
+CHOICE Split the crew between the Q&A and cleanup | impact=2 | next=cleanup
+CHOICE Host the full Q&A and rush outside afterward | impact=0 | next=late
+ENDNODE
+
+NODE repair
+TEXT After the film, a costume design student offers to stitch the banner into something useful. The faded lettering still reads "SEE YOU NEXT FRIDAY."
+CHOICE Turn it into carry bags for the club | impact=2 | next=bags
+CHOICE Patch it and advertise a creek cleanup | impact=2 | next=river
+ENDNODE
+
+NODE cleanup
+TEXT The crowd has gone home. A volunteer points to three identical black bags. One holds returnable cups, another holds cardboard, and the last is trash. Nobody labeled them.
+CHOICE Sort everything with the remaining crew | impact=3 | next=kit
+CHOICE Take all three bags to the dumpster | impact=-3 | next=loss
+ENDNODE
+
+NODE late
+TEXT The groundskeeper is locking the equipment shed. You have five minutes and a lawn full of supplies. Maya spots an empty cart by the door.
+CHOICE Load the cart and book a morning sorting shift | impact=1 | next=morning
+CHOICE Keep the projector and discard the serving supplies | impact=-2 | next=loss
+ENDNODE
+
+NODE bags
+TEXT Ending: A second life. Next Friday, the costume student arrives with three bright blue bags. Each holds exactly one tray of snacks. Maya turns one over. On the bottom, in faded white letters, it says "SEE YOU."
+CHOICE See final EcoScore | impact=0 | next=end
+ENDNODE
+
+NODE river
+TEXT Ending: Back to the creek. Twelve people show up for the cleanup. The director brings her camera. This time, the club ends up on the other side of the lens.
+CHOICE See final EcoScore | impact=0 | next=end
+ENDNODE
+
+NODE kit
+TEXT Ending: Ready for next Friday. You recover the cups and pack them with labeled bins. By Monday, three other clubs have asked to borrow your event kit. Maya puts a sign-out sheet on the closet door.
+CHOICE See final EcoScore | impact=0 | next=end
+ENDNODE
+
+NODE loss
+TEXT Ending: The missing supplies. The screening gets a glowing review in the student paper. Then the replacement bill arrives. At the next meeting, the club votes to spend its poster budget on reusable supplies.
+CHOICE See final EcoScore | impact=0 | next=end
+ENDNODE
+
+NODE morning
+TEXT Ending: The breakfast shift. At 8 a.m. only Maya and the director show up. The three of you finish sorting just as the cafe opens. Over breakfast, you add a cleanup shift to next month's signup form.
+CHOICE See final EcoScore | impact=0 | next=end
+ENDNODE
